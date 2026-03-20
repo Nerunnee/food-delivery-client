@@ -1,4 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { getCategories } from "@/lib/services/get-categories";
+import { Plus } from "lucide-react";
 
 export default async function Home() {
   const categories = await getCategories();
@@ -14,6 +16,9 @@ export default async function Home() {
               return (
                 <div key={food.id}>
                   <img src={`${food.image}`} alt="Food Image" />
+                  <Button>
+                    <Plus />
+                  </Button>
 
                   <div>
                     <p>{food.foodName}</p>
